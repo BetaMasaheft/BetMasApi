@@ -12,15 +12,15 @@ import module namespace roaster = "http://e-editiones.org/roaster";
 (:~
  : GET /api/editors/{id} — resolve editor initials to a display name.
  : 200: { "id", "name" }; 404 when unknown.
+ : Hash stripping is delegated to editors:editorKey / editors:normalize-key.
  :)
 declare function apiEditors:byId($request as map(*)) {
-	let $id as xs:string := normalize-space($request?parameters?id)
-	let $id := replace($id, "#", "")
+	let $raw as xs:string := string(($request?parameters?id, "")[1])
+	let $id := editors:normalize-key($raw)
 	let $name := editors:editorKey($id)
-	return if (exists($name) and $name ne "") then
-		let $_ := util:log("INFO", "apiEditors:byId hit " || $id)
-		return map {"id": $id, "name": $name}
+	return if ($id and exists($name)) then
+		map {"id": $id, "name": $name}
 	else
-		let $_ := util:log("INFO", "apiEditors:byId miss " || $id)
+		let $_ := util:log("INFO", "apiEditors:byId miss " || $raw)
 		return roaster:response(404, ())
 };
