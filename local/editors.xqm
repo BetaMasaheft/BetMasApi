@@ -15,10 +15,7 @@ import module namespace roaster = "http://e-editiones.org/roaster";
  : BetMasWeb (a missing Web symbol must not sink api.xql / all Roaster routes).
  :)
 declare %private function apiEditors:normalize-key($key as xs:string) as xs:string {
-	let $fn := function-lookup(
-		QName("https://www.betamasaheft.uni-hamburg.de/BetMasWeb/editors", "normalize-key"),
-		1
-	)
+	let $fn := function-lookup(QName("https://www.betamasaheft.uni-hamburg.de/BetMasWeb/editors", "normalize-key"), 1)
 	return if (exists($fn)) then
 		$fn($key)
 	else
