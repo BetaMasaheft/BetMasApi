@@ -9,6 +9,7 @@ declare namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
 
 import module namespace roaster = "http://e-editiones.org/roaster";
 import module namespace api = "https://www.betamasaheft.uni-hamburg.de/BetMasApi/api" at "../local/rest.xqm";
+import module namespace apiEditors = "https://www.betamasaheft.uni-hamburg.de/BetMasApi/editors" at "../local/editors.xqm";
 import module namespace apiL = "https://www.betamasaheft.uni-hamburg.de/BetMasApi/apiLists" at "../local/apilists.xqm";
 import module namespace apiLx = "https://www.betamasaheft.uni-hamburg.de/BetMasApi/apiListsX" at "../local/apilistsXML.xqm";
 import module namespace apiS = "https://www.betamasaheft.uni-hamburg.de/BetMasApi/apiSearch" at "../local/apiSearch.xqm";

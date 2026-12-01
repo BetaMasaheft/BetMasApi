@@ -2,7 +2,7 @@
 	"openapi": "3.0.3",
 	"info": {
 		"title": "BetMasApi",
-		"description": "API for Beta maṣāḥəft: Manuscripts of Ethiopia and Eritrea. Generated from the existing RESTXQ (%rest:*) annotations in local/ and specifications/ as a first step towards migrating this app to the eXist-db 'roaster' OpenAPI router.",
+		"description": "API for Beta maṣāḥəft: Manuscripts of Ethiopia and Eritrea. Routed via the eXist-db 'roaster' OpenAPI router (api.json operationId → XQuery).",
 		"version": "0.2.0",
 		"contact": {
 			"name": "Beta maṣāḥəft",
@@ -19,6 +19,9 @@
 		},
 		{
 			"name": "api"
+		},
+		{
+			"name": "apiEditors"
 		},
 		{
 			"name": "apiL"
@@ -1732,6 +1735,48 @@
 								}
 							}
 						}
+					}
+				}
+			}
+		},
+		"/api/editors/{id}": {
+			"get": {
+				"operationId": "apiEditors:byId",
+				"tags": ["apiEditors"],
+				"summary": "Resolve editor initials to a display name (lookup only)",
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string"
+						},
+						"description": "Editor initials / xml:id (optional leading #)"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Editor found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["id", "name"],
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"name": {
+											"type": "string"
+										}
+									}
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Unknown editor id"
 					}
 				}
 			}
