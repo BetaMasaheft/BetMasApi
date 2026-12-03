@@ -455,9 +455,11 @@ declare function places:decidePlaceNameSource($pRef as xs:string) {
 		(: BetMas id: the catalog label (baked labels.xml, else structural), not title type=full,
 		   which expanded records no longer carry. :)
 		let $onlyId := substring-after($pRef, "https://betamasaheft.eu/")
-		return if ($onlyId = "") then (
-		) else
+		return if ($onlyId != "" and exists($exptit:col/id($onlyId)[self::t:TEI])) then
+			(: only a real TEI record: unknown or deleted ids make catalog:label return a sentinel string or span :)
 			normalize-space(string-join(catalog:label($onlyId)))
+		else (
+		)
 };
 
 declare function places:placeMark($place as node()) {

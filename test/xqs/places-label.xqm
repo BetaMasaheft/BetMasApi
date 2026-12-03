@@ -55,6 +55,11 @@ declare %test:assertTrue function plt:listed-external-ref-keeps-list-label() as 
 		)
 };
 
+(: Unknown id: empty, never a catalog sentinel string or span element. :)
+declare %test:assertEmpty function plt:unknown-betmas-id-is-empty() {
+	places:decidePlaceNameSource($config:BMurl || "LOC0000000NoSuchPlace")
+};
+
 declare %test:assertEmpty function plt:non-betmas-ref-without-prefix-is-empty() {
 	places:decidePlaceNameSource("LOC7444GolgolDaro")
 };
