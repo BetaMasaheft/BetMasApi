@@ -1,0 +1,21 @@
+local/places.xqm
+  s_860ada25a7ecea::t_5db32e52918544 458-473
+test/xqs/places-label.xqm
+  s_860ada25a7ecea::t_72ed8200ea1a30 23-24,65-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5ebbe5d6e2f7dac6252f7b2981a222369f91a9db",
+  "prompts": {},
+  "sessions": {
+    "s_860ada25a7ecea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b78dc117-e2a0-4ff7-a3d2-a13a2887cb3d",
+        "model": "unknown"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
