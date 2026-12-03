@@ -1,0 +1,21 @@
+test/xqs/places-label.xqm
+  s_860ada25a7ecea::t_4bc46915a66eba 58-62
+local/places.xqm
+  s_860ada25a7ecea::t_314fb59cc1c589 458-459,461-462
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ff65d6f23d007d22706e6891892a089247ef333e",
+  "prompts": {},
+  "sessions": {
+    "s_860ada25a7ecea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b78dc117-e2a0-4ff7-a3d2-a13a2887cb3d",
+        "model": "claude-sonnet-5-5-high"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
