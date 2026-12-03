@@ -1,0 +1,28 @@
+test/xqs/places-label.xqm
+  s_860ada25a7ecea::t_56810aeaeb4561 42
+  s_860ada25a7ecea::t_f9826803f0ef88 1-40,50-54
+  s_860ada25a7ecea::t_fc292c5697413d 43-49
+  s_860ada25a7ecea::t_67bdb3e16f7d66 41
+  s_860ada25a7ecea::t_57b07542564d74 55-57
+  s_860ada25a7ecea::t_8767bd6487decf 58-60
+test/xqs/run-places-label.xq
+  s_860ada25a7ecea::t_50b6cd4d358b4a 1-10
+local/places.xqm
+  s_860ada25a7ecea::t_9d5a632d97118f 26,455-456,458-460
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4b85954f963b9bc1b483d34e09e7ee43ddf56de2",
+  "prompts": {},
+  "sessions": {
+    "s_860ada25a7ecea": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b78dc117-e2a0-4ff7-a3d2-a13a2887cb3d",
+        "model": "claude-sonnet-5-5-high"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
