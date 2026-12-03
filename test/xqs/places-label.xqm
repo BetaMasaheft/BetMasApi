@@ -20,6 +20,8 @@ import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMas
 
 declare variable $plt:list := doc("/db/apps/lists/placeNamesLabels.xml");
 
+declare variable $plt:deleted := doc("/db/apps/lists/deleted.xml");
+
 (: Fixture preconditions, so a data change cannot make the other tests vacuous. :)
 declare %test:assertTrue function plt:fixture-unlisted-without-full-title() as xs:boolean {
 	every
@@ -60,6 +62,22 @@ declare %test:assertEmpty function plt:unknown-betmas-id-is-empty() {
 	places:decidePlaceNameSource($config:BMurl || "LOC0000000NoSuchPlace")
 };
 
+(: Deleted ids: no real record in the corpus carries a listed-deleted id, so the guard is exercised with an
+   in-memory TEI standing in for the record. Without the guard catalog:label gives a deletion string. :)
+declare %test:assertEmpty function plt:deleted-id-with-record-is-empty() {
+	places:catalogPlaceName("LOC2609DayrBa", <TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="LOC2609DayrBa" />)
+};
+
+declare %test:assertTrue function plt:fixture-deleted-ids-are-listed() as xs:boolean {
+	every $id in ("LOC2609DayrBa", "LOC4396Maekal") satisfies exists($plt:deleted//t:item[. = $id])
+};
+
+(: Listed-deleted ids with no record (the real corpus shape) stay empty end to end. :)
+declare %test:assertEmpty function plt:deleted-id-end-to-end-is-empty() {
+	places:decidePlaceNameSource($config:BMurl || "LOC4396Maekal")
+};
+
+(: Documented current limitation: only the full $config:BMurl URL form is resolved; a bare id is not. :)
 declare %test:assertEmpty function plt:non-betmas-ref-without-prefix-is-empty() {
 	places:decidePlaceNameSource("LOC7444GolgolDaro")
 };

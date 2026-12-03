@@ -455,11 +455,22 @@ declare function places:decidePlaceNameSource($pRef as xs:string) {
 		(: BetMas id: the catalog label (baked labels.xml, else structural), not title type=full,
 		   which expanded records no longer carry. :)
 		let $onlyId := substring-after($pRef, "https://betamasaheft.eu/")
-		return if ($onlyId != "" and exists($exptit:col/id($onlyId)[self::t:TEI])) then
-			(: only a real TEI record: unknown or deleted ids make catalog:label return a sentinel string or span :)
-			normalize-space(string-join(catalog:label($onlyId)))
-		else (
-		)
+		return places:catalogPlaceName($onlyId, $exptit:col/id($onlyId)[self::t:TEI])
+};
+
+(:~
+ : Catalog label of a BetMas place record, or empty. Only a real TEI record qualifies: for an
+ : unknown id catalog:label returns a sentinel string or span element, and for an id listed
+ : in deleted.xml (checked first by catalog:label, same $catalog:deleted test here) a
+ : "[deleted on ...]" / "was permanently deleted" string, none of which belong in a KML address.
+ : @param $id id without the $config:BMurl prefix
+ : @param $record the TEI record for $id, if any (bound once by the caller)
+ :)
+declare function places:catalogPlaceName($id as xs:string, $record as element(t:TEI)?) as xs:string? {
+	if ($id != "" and exists($record) and empty($catalog:deleted//t:item[. = $id])) then
+		normalize-space(string-join(catalog:label($id)))
+	else (
+	)
 };
 
 declare function places:placeMark($place as node()) {
