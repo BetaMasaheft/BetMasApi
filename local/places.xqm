@@ -454,8 +454,8 @@ declare function places:decidePlaceNameSource($pRef as xs:string) {
 	else
 		(: BetMas id: the catalog label (baked labels.xml, else structural), not title type=full,
 		   which expanded records no longer carry. :)
-		let $onlyId := substring-after($pRef, "https://betamasaheft.eu/")
-		return places:catalogPlaceName($onlyId, $exptit:col/id($onlyId)[self::t:TEI])
+		let $onlyId := substring-after($pRef, $config:BMurl)
+		return places:catalogPlaceName($onlyId, ($exptit:col/id($onlyId)[self::t:TEI])[1])
 };
 
 (:~
