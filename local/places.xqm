@@ -23,6 +23,7 @@ declare namespace http = "http://expath.org/ns/http-client";
 declare namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
 
 import module namespace log = "http://www.betamasaheft.eu/log" at "xmldb:exist:///db/apps/BetMasWeb/modules/log.xqm";
+import module namespace catalog = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/catalog" at "xmldb:exist:///db/apps/BetMasWeb/modules/catalog.xqm";
 import module namespace exptit = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/exptit" at "xmldb:exist:///db/apps/BetMasWeb/modules/exptit.xqm";
 import module namespace coord = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/coord" at "xmldb:exist:///db/apps/BetMasWeb/modules/coordinates.xqm";
 import module namespace editors = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/editors" at "xmldb:exist:///db/apps/BetMasWeb/modules/editors.xqm";
@@ -451,8 +452,25 @@ declare function places:decidePlaceNameSource($pRef as xs:string) {
 	else if (matches($pRef, "https://www.wikidata.org/entity/Q\d+")) then
 		coord:getwikidataNames($pRef)
 	else
-		let $onlyId := substring-after($pRef, "https://betamasaheft.eu/")
-		return $exptit:col/id($onlyId)//t:title[@type = "full"]/text()
+		(: BetMas id: the catalog label (baked labels.xml, else structural), not title type=full,
+		   which expanded records no longer carry. :)
+		let $onlyId := substring-after($pRef, $config:BMurl)
+		return places:catalogPlaceName($onlyId, ($exptit:col/id($onlyId)[self::t:TEI])[1])
+};
+
+(:~
+ : Catalog label of a BetMas place record, or empty. Only a real TEI record qualifies: for an
+ : unknown id catalog:label returns a sentinel string or span element, and for an id listed
+ : in deleted.xml (checked first by catalog:label, same $catalog:deleted test here) a
+ : "[deleted on ...]" / "was permanently deleted" string, none of which belong in a KML address.
+ : @param $id id without the $config:BMurl prefix
+ : @param $record the TEI record for $id, if any (bound once by the caller)
+ :)
+declare function places:catalogPlaceName($id as xs:string, $record as element(t:TEI)?) as xs:string? {
+	if ($id != "" and exists($record) and empty($catalog:deleted//t:item[. = $id])) then
+		normalize-space(string-join(catalog:label($id)))
+	else (
+	)
 };
 
 declare function places:placeMark($place as node()) {
