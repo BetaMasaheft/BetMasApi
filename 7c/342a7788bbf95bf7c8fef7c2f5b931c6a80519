@@ -1,0 +1,55 @@
+local/sparqlRest.xqm
+  s_6e00cd0a4b2b67::t_c005aa8900b795 355
+  s_6e00cd0a4b2b67::t_8e7ea6faeb8388 372
+  s_6e00cd0a4b2b67::t_8150b6fd717827 31-34
+local/roles.xqm
+  s_6e00cd0a4b2b67::t_80013eb4ee3737 21-24
+  s_6e00cd0a4b2b67::t_9da9de79436545 34
+local/chojnacki.xqm
+  s_6e00cd0a4b2b67::t_96df87f7ee32bc 16-17
+  s_6e00cd0a4b2b67::t_6ee69a00e7c0a8 23
+local/apiSearch.xqm
+  s_6e00cd0a4b2b67::t_599f98ae131ee8 243
+  s_6e00cd0a4b2b67::t_f0ee3f2122fa4c 200,202,204,206,208,210,212,214,216,218
+  s_6e00cd0a4b2b67::t_af52e45c2954e8 34-50
+  s_6e00cd0a4b2b67::t_71ed948892a65d 91
+specifications/iiif.xqm
+  s_6e00cd0a4b2b67::t_8cbee73d4c6237 571,725
+  s_6e00cd0a4b2b67::t_5a15c2ae8732dd 569,723
+  s_6e00cd0a4b2b67::t_ae08b005dd8a16 567,721,821
+  s_6e00cd0a4b2b67::t_fda3adb1ef9ca9 47-52
+local/wordCount.xqm
+  s_6e00cd0a4b2b67::t_cd1591b6bceaca 32
+  s_6e00cd0a4b2b67::t_f605dc44b8568a 17-18
+test/collection_hoisting.bats
+  s_6e00cd0a4b2b67::t_b5889055a1fa98 51-53
+  s_6e00cd0a4b2b67::t_5f3b46bf995d1d 1-50,54-55
+local/rest.xqm
+  s_6e00cd0a4b2b67::t_7a9264621f03c5 160
+  s_6e00cd0a4b2b67::t_a2a8a03a08604f 253
+local/apilists.xqm
+  s_6e00cd0a4b2b67::t_99de8eaf92a934 219
+  s_6e00cd0a4b2b67::t_3facfdc5843f52 22-23
+  s_6e00cd0a4b2b67::t_0beba85be92f28 49,51
+local/apilistsXML.xqm
+  s_6e00cd0a4b2b67::t_2156b29669e2c0 37,40
+local/clavis.xqm
+  s_6e00cd0a4b2b67::t_a8fed026b9c648 20-21
+  s_6e00cd0a4b2b67::t_e41969886a8acf 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7c342a7788bbf95bf7c8fef7c2f5b931c6a80519",
+  "prompts": {},
+  "sessions": {
+    "s_6e00cd0a4b2b67": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2aaeb4bb-5642-4a88-bc1e-9fdabebc523f",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
