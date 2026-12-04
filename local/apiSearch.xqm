@@ -31,7 +31,23 @@ import module namespace exptit = "https://www.betamasaheft.uni-hamburg.de/BetMas
  :)
 declare variable $apiS:MAX-HITS := 100;
 
-(: declare variable $apiS:col := collection('/db/apps/expanded'); :)
+declare variable $apiS:collection-root := collection($config:data-root);
+
+declare variable $apiS:collection-rootMS := collection($config:data-rootMS);
+
+declare variable $apiS:collection-rootW := collection($config:data-rootW);
+
+declare variable $apiS:collection-rootPlIn := collection($config:data-rootPl, $config:data-rootIn);
+
+declare variable $apiS:collection-rootIn := collection($config:data-rootIn);
+
+declare variable $apiS:collection-rootN := collection($config:data-rootN);
+
+declare variable $apiS:collection-rootS := collection($config:data-rootS);
+
+declare variable $apiS:collection-rootA := collection($config:data-rootA);
+
+declare variable $apiS:collection-rootPr := collection($config:data-rootPr);
 
 (:~
  : Serializes HTML nodes to a string for embedding in a JSON value. The JSON
@@ -72,7 +88,7 @@ declare function apiS:kwicSearch($request as map(*)) {
 		let $log := log:add-log-message("/api/kwicsearch?q=" || $q, sm:id()//sm:real/sm:username/string(), "REST")
 		let $login := xmldb:login($config:data-root, $config:ADMIN, $config:ppw)
 
-		let $hits := collection($config:data-root)/t:TEI[ft:query(., $q)]
+		let $hits := $apiS:collection-root/t:TEI[ft:query(., $q)]
 		let $c := count($hits)
 		let $shown := subsequence($hits, 1, $apiS:MAX-HITS)
 		let $hi :=
@@ -181,25 +197,25 @@ declare function apiS:search($request as map(*)) {
 		) else
 			""
 
-		let $collection := switch ($collection)
+		let $targetCol := switch ($collection)
 			case "manuscripts" return
-				$config:data-rootMS
+				$apiS:collection-rootMS
 			case "works" return
-				$config:data-rootW
+				$apiS:collection-rootW
 			case "places" return
-				($config:data-rootPl, $config:data-rootIn)
+				$apiS:collection-rootPlIn
 			case "institutions" return
-				$config:data-rootIn
+				$apiS:collection-rootIn
 			case "narratives" return
-				$config:data-rootN
+				$apiS:collection-rootN
 			case "studies" return
-				$config:data-rootS
+				$apiS:collection-rootS
 			case "authority-files" return
-				$config:data-rootA
+				$apiS:collection-rootA
 			case "persons" return
-				$config:data-rootPr
+				$apiS:collection-rootPr
 			default return
-				$config:data-root
+				$apiS:collection-root
 
 		let $query-string := if ($homophones = "true") then
 			if (contains($q, "AND")) then
@@ -224,10 +240,7 @@ declare function apiS:search($request as map(*)) {
 			$q
 		)
 
-		let $queryhits := "collection($collection)/t:TEI[ft:query(.,$query-string, $SearchOptions)]" ||
-			$material ||
-			$script ||
-			$term
+		let $queryhits := "$targetCol/t:TEI[ft:query(.,$query-string, $SearchOptions)]" || $material || $script || $term
 		let $hits := util:eval($queryhits)
 		let $c := count($hits)
 		let $shown := subsequence($hits, 1, $apiS:MAX-HITS)

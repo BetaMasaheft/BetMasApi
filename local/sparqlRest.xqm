@@ -28,6 +28,10 @@ import module namespace console = "http://exist-db.org/xquery/console";
 
 declare variable $apisparql:prefixes := $config:sparqlPrefixes;
 
+declare variable $apisparql:collection-rootW := collection($config:data-rootW);
+
+declare variable $apisparql:collection-rootMS := collection($config:data-rootMS);
+
 declare function apisparql:constructURIid($request as map(*)) {
 	let $id as xs:string* := $request?parameters?id
 	return (
@@ -348,7 +352,7 @@ WHERE {
 		return if (count($results) >= 1) then (
 			let $versions :=
 				for $result in $sparqlresults//sr:literal/text()[. != $id]
-				let $version := collection($config:data-rootW)/id($result)
+				let $version := $apisparql:collection-rootW/id($result)
 				let $resTit := exptit:printTitleID($result)
 				let $texts := if ($version//t:div[contains(@corresp, $chapterID)]) then (
 					for $edition in $version//t:div[@corresp[contains(., $chapterID)]]
@@ -365,7 +369,7 @@ WHERE {
 					return map {"version": $version}
 				) else if (count($version//t:witness) eq 1) then (
 					let $wit := string($version//t:witness/@corresp)
-					let $uniqueWitness := collection($config:data-rootMS)/id($wit)
+					let $uniqueWitness := $apisparql:collection-rootMS/id($wit)
 					let $titWit := exptit:printTitleID($wit)
 					let $source := map {"id": $result, "title": $resTit, "uniqueWitness": $titWit}
 					let $edition := $uniqueWitness//t:div[@corresp[contains(., $chapterID)]]

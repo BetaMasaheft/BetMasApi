@@ -157,7 +157,7 @@ declare function api:loadmsItems($request as map(*)) {
 	let $msItem as xs:string* := $request?parameters?msItem
 	let $start as xs:integer* := $request?parameters?start
 	let $limit as xs:integer* := $request?parameters?limit
-	return let $item := collection($config:data-rootMS)/id($mainid)
+	return let $item := $dts:collection-rootMS/id($mainid)
 		let $msItemID := replace($msItem, "-", ".")
 		let $msItem := $item/id($msItemID)
 		let $allChildren := $msItem/t:msItem
@@ -250,7 +250,7 @@ declare function api:count($request as map(*)) {
 declare function api:latest($request as map(*)) {
 	(
 		let $twoweekago := current-date() - xs:dayTimeDuration("P15D")
-		let $coll := collection($config:data-root)//t:TEI
+		let $coll := $exptit:col//t:TEI
 		for $doc in subsequence(xmldb:find-last-modified-since($coll, $twoweekago), 1, 20)
 		let $id := string($doc/@xml:id)
 		let $filename := ($id || ".xml")

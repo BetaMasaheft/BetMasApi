@@ -17,6 +17,8 @@ import module namespace exptit = "https://www.betamasaheft.uni-hamburg.de/BetMas
 import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/config" at "xmldb:exist:///db/apps/BetMasWeb/modules/config.xqm";
 import module namespace all = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/all" at "xmldb:exist:///db/apps/BetMasWeb/modules/all.xqm";
 
+declare variable $clavis:collection-rootW := collection($config:data-rootW);
+
 (:~
  : returns a JSON object with the aligned known clavis ids
  :)
@@ -112,7 +114,7 @@ declare function clavis:Clavis($request as map(*)) {
 		map {"results": [], "total": 0, "error": $all:LUCENE-WILDCARD-TOO-BROAD-MSG}
 	else
 		let $log := log:add-log-message("/api/clavis?q=" || $q, sm:id()//sm:real/sm:username/string(), "REST")
-		let $hits := collection($config:data-rootW)//t:TEI[ft:query(., $q)]
+		let $hits := $clavis:collection-rootW//t:TEI[ft:query(., $q)]
 		let $hi :=
 			for $hit in $hits
 			let $root := root($hit)

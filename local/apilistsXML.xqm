@@ -34,11 +34,10 @@ declare function apiLx:collection($request as map(*)) {
 			"[descendant::t:term/@key eq '" || $term || "' ]"
 		) else
 			""
-		let $collecPath := switch2:collection($collection)
+		let $col := switch2:collectionVar($collection)
 
 		let $path := concat(
-			$collecPath,
-			"//t:TEI",
+			"$col//t:TEI",
 			if ($collection = "personsNoEthnic") then
 				"[starts-with(@xml:id, 'PRS')]"
 			else (

@@ -44,6 +44,12 @@ declare variable $iiif:collection-rootMS := collection($config:data-rootMS);
 
 declare variable $iiif:collection-rootW := collection($config:data-rootW);
 
+declare variable $iiif:collection-rootMS-ES := collection($config:data-rootMS || "/ES");
+
+declare variable $iiif:collection-rootMS-BML := collection($config:data-rootMS || "/FlorenceBML");
+
+declare variable $iiif:collection-rootMS-EMIP := collection($config:data-rootMS || "/EMIP");
+
 (: functions doing microtasks for the structures :)
 
 declare function iiif:manifestsource($item as node()) {
@@ -558,11 +564,11 @@ declare function iiif:manifest($request as map(*)) {
 	let $id as xs:string* := $request?parameters?id
 	let $alt as xs:string* := $request?parameters?alt
 	return let $item := if (starts-with($id, "ES")) then
-			collection($config:data-rootMS || "/ES")/id($id)
+			$iiif:collection-rootMS-ES/id($id)
 		else if (starts-with($id, "BML")) then
-			collection($config:data-rootMS || "/FlorenceBML")/id($id)
+			$iiif:collection-rootMS-BML/id($id)
 		else if (starts-with($id, "EMIP")) then
-			collection($config:data-rootMS || "/EMIP")/id($id)
+			$iiif:collection-rootMS-EMIP/id($id)
 		else
 			$exptit:col/id($id)
 		let $facsid := if ($alt = "") then
@@ -712,11 +718,11 @@ declare function iiif:singerange($request as map(*)) {
 	let $rangeId as xs:string* := $request?parameters?rangeId
 	let $alt as xs:string* := $request?parameters?alt
 	return let $item := if (starts-with($id, "ES")) then
-			collection($config:data-rootMS || "/ES")/id($id)
+			$iiif:collection-rootMS-ES/id($id)
 		else if (starts-with($id, "BML")) then
-			collection($config:data-rootMS || "/FlorenceBML")/id($id)
+			$iiif:collection-rootMS-BML/id($id)
 		else if (starts-with($id, "EMIP")) then
-			collection($config:data-rootMS || "/EMIP")/id($id)
+			$iiif:collection-rootMS-EMIP/id($id)
 		else
 			$exptit:col/id($id)
 		let $facsid := if ($alt = "") then
@@ -812,7 +818,7 @@ declare function iiif:sequence($request as map(*)) {
 	let $alt as xs:string* := $request?parameters?alt
 	return (
 		log:add-log-message("/api/iiif/" || $id || "/sequence/normal", sm:id()//sm:real/sm:username/string(), "iiif"),
-		let $item := collection($config:data-rootMS || "/ES")/id($id)
+		let $item := $iiif:collection-rootMS-ES/id($id)
 		let $facsid := if ($alt = "") then
 			($item//t:msIdentifier/t:idno[@facs], $item//t:place//t:desc[@facs])[1]
 		else

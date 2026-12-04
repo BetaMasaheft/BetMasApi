@@ -19,6 +19,8 @@ import module namespace exptit = "https://www.betamasaheft.uni-hamburg.de/BetMas
 import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/config" at "xmldb:exist:///db/apps/BetMasWeb/modules/config.xqm";
 import module namespace switch2 = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/switch2" at "xmldb:exist:///db/apps/BetMasWeb/modules/switch2.xqm";
 
+declare variable $apiL:collection-rootMS := collection($config:data-rootMS);
+
 (:~
  : returns a json object with an array of object one for each resource in the specified collection
  :)
@@ -44,9 +46,9 @@ declare function apiL:collectionJSON($request as map(*)) {
 				"[descendant::t:repository/@ref eq '" || $repo || "' ]"
 			) else
 				""
-			let $collecPath := switch2:collection($collection)
+			let $col := switch2:collectionVar($collection)
 
-			let $path := concat($collecPath, "//t:TEI", $repo, $term)
+			let $path := concat("$col//t:TEI", $repo, $term)
 
 			let $hits := util:eval($path)
 
@@ -214,7 +216,7 @@ declare function apiL:listRepoJSON($request as map(*)) {
 		(: logs into the collection :)
 		let $login := xmldb:login($config:data-root, $config:ADMIN, $config:ppw)
 		return (
-			let $msfromrepo := collection($config:data-rootMS)//t:TEI[descendant::t:repository[@ref eq $repo]]
+			let $msfromrepo := $apiL:collection-rootMS//t:TEI[descendant::t:repository[@ref eq $repo]]
 			let $total := count($msfromrepo)
 			let $items :=
 				for $resource in $msfromrepo

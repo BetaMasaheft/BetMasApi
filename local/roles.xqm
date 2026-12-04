@@ -18,6 +18,10 @@ import module namespace exptit = "https://www.betamasaheft.uni-hamburg.de/BetMas
 import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/config" at "xmldb:exist:///db/apps/BetMasWeb/modules/config.xqm";
 import module namespace kwic = "http://exist-db.org/xquery/kwic" at "resource:org/exist/xquery/lib/kwic.xql";
 
+declare variable $roles:collection-rootMS := collection($config:data-rootMS);
+
+declare variable $roles:collection-rootW := collection($config:data-rootW);
+
 (:~
  : given a role, search other attestations of it and print the persName around them and related infos
  :)
@@ -27,7 +31,7 @@ declare function roles:RoleAttestations($request as map(*)) {
 		let $r := $role
 		let $q := <query><fuzzy min-similarity="0.8">{ $r }</fuzzy></query>
 		let $roleAttestations :=
-			for $att in (collection($config:data-rootMS), collection($config:data-rootW))//t:TEI[ft:query(., $q)]
+			for $att in ($roles:collection-rootMS, $roles:collection-rootW)//t:TEI[ft:query(., $q)]
 			let $expanded := kwic:expand($att)
 			return $expanded//exist:match[parent::t:roleName]/parent::t:*
 		let $roleAttestationsIdentified := $roleAttestations[parent::t:persName]
@@ -127,7 +131,6 @@ declare
 function roles:role($request as map(*)) {
 	let $role as xs:string* := $request?parameters?role
 	return let $log := log:add-log-message("/api/hasrole/" || $role, sm:id()//sm:real/sm:username/string(), "REST")
-		let $cp := collection($config:data-rootPr)
 		let $path := $exptit:col//t:persName[@role eq $role][@ref[not(starts-with(., "PRS0000"))][. != "PRS0476IHA"][. !=
 			"PRS0204IHA"]]
 		let $total := count($path)
