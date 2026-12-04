@@ -13,12 +13,14 @@ declare namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
 
 import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/config" at "xmldb:exist:///db/apps/BetMasWeb/modules/config.xqm";
 
+declare variable $chojnacki:collection-rootCh := collection($config:data-rootCh);
+
 (:~
  : given an institution or place id checks the marc records from Vatican Library for relevant related data
  :)
 declare function chojnacki:allChojnacki($request as map(*)) {
 	let $id as xs:string* := $request?parameters?id
-	return let $Chojnacki := collection($config:data-rootCh)//marc:record[descendant::marc:subfield[@code = "a"][. = $id]]
+	return let $Chojnacki := $chojnacki:collection-rootCh//marc:record[descendant::marc:subfield[@code = "a"][. = $id]]
 		let $ChojnackItems :=
 			for $Choj in $Chojnacki
 			let $DigiVatID := $Choj//marc:datafield[@tag = "095"]/marc:subfield[@code = "a"]/text()

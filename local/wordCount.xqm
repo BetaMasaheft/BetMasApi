@@ -14,6 +14,8 @@ declare namespace test = "http://exist-db.org/xquery/xqsuite";
 
 import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/config" at "xmldb:exist:///db/apps/BetMasWeb/modules/config.xqm";
 
+declare variable $WC:collection-rootMS := collection($config:data-rootMS);
+
 (:~
  : given the id of a manuscript returns the word count for eventual transcriptions of that work in the given witness
  :)
@@ -27,7 +29,7 @@ declare
 function WC:WordCount($request as map(*)) as xs:string {
 	let $manuscriptID as xs:string* := $request?parameters?manuscriptID
 	let $workID as xs:string* := $request?parameters?workID
-	return let $ms := collection($config:data-rootMS)/id($manuscriptID)
+	return let $ms := $WC:collection-rootMS/id($manuscriptID)
 		let $workID := replace($workID, "%23", "#")
 		let $tit := $ms//t:title[ends-with(@ref, $workID)]
 		return if (count($tit) = 0) then (
