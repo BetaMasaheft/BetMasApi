@@ -16,6 +16,7 @@ declare namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
 import module namespace log = "http://www.betamasaheft.eu/log" at "xmldb:exist:///db/apps/BetMasWeb/modules/log.xqm";
 import module namespace exptit = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/exptit" at "xmldb:exist:///db/apps/BetMasWeb/modules/exptit.xqm";
 import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/config" at "xmldb:exist:///db/apps/BetMasWeb/modules/config.xqm";
+import module namespace quoted = "https://www.betamasaheft.uni-hamburg.de/BetMasApi/quoted" at "xmldb:exist:///db/apps/BetMasApi/local/quoted.xqm";
 
 (:~
  : gets an array of objects in JSON, containing the id and title of resources in the db which have the same keywords or value for a typed element.
@@ -96,7 +97,7 @@ declare function SK:SharedKeyword($request as map(*)) {
 			"[@" ||
 			$attr ||
 			" eq '" ||
-			$keyword ||
+			quoted:single($keyword) ||
 			"']]"
 		let $query := util:eval($buildQuery)
 		let $total := count($query)

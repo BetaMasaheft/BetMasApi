@@ -18,6 +18,7 @@ import module namespace log = "http://www.betamasaheft.eu/log" at "xmldb:exist:/
 import module namespace exptit = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/exptit" at "xmldb:exist:///db/apps/BetMasWeb/modules/exptit.xqm";
 import module namespace config = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/config" at "xmldb:exist:///db/apps/BetMasWeb/modules/config.xqm";
 import module namespace switch2 = "https://www.betamasaheft.uni-hamburg.de/BetMasWeb/switch2" at "xmldb:exist:///db/apps/BetMasWeb/modules/switch2.xqm";
+import module namespace quoted = "https://www.betamasaheft.uni-hamburg.de/BetMasApi/quoted" at "xmldb:exist:///db/apps/BetMasApi/local/quoted.xqm";
 
 declare variable $apiL:collection-rootMS := collection($config:data-rootMS);
 
@@ -39,11 +40,11 @@ declare function apiL:collectionJSON($request as map(*)) {
 		let $login := xmldb:login($config:data-root, $config:ADMIN, $config:ppw)
 		return (
 			let $term := if ($term != "") then (
-				"[descendant::t:term/@key eq '" || $term || "' ]"
+				"[descendant::t:term/@key eq '" || quoted:single($term) || "' ]"
 			) else
 				""
 			let $repo := if ($repo != "") then (
-				"[descendant::t:repository/@ref eq '" || $repo || "' ]"
+				"[descendant::t:repository/@ref eq '" || quoted:single($repo) || "' ]"
 			) else
 				""
 			let $col := switch2:collectionVar($collection)

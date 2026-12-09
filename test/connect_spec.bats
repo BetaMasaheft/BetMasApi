@@ -14,8 +14,17 @@
 }
 
 @test "container reports healthy to docker" {
-  result=$(docker ps | grep -c '(healthy)')
-  [ "$result" -eq 1 ]
+  # The first probes run while the server is still starting. Give a healthy
+  # container a minute to report that, then fail with the status line.
+  for _ in $(seq 1 30); do
+    result=$(docker ps | grep -c '(healthy)' || true)
+    if [ "$result" -eq 1 ]; then
+      return 0
+    fi
+    sleep 2
+  done
+  docker ps
+  return 1
 }
 
 @test "logs show clean start" {

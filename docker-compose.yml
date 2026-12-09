@@ -10,38 +10,11 @@ services:
     container_name: exist
     ports:
       - "8080:8080"
-    # The base image ships a HEALTHCHECK with no explicit timing, so it
-    # inherits Docker's defaults (30s interval, 0s start_period) - the first
-    # probe can take up to 30s to even run. Everything this image needs is
-    # already baked in (no install happens at this boot), so tighten it:
-    # CI waits a fixed, deterministic period sized from these same numbers
-    # (see exist.yml) instead of polling for "healthy", so a genuinely
-    # unhealthy container still gets the full smoke-test diagnosis rather
-    # than an opaque hang.
-    #
-    # Compose can only replace a HEALTHCHECK wholesale, not retime it in
-    # place, so the `test` below is a copy of the base image's own probe
-    # command - if BETMAS_APP_IMAGE ever changes how it checks health
-    # (different auth, different xpath call), this needs updating to match.
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "java",
-          "org.exist.start.Main",
-          "client",
-          "--no-gui",
-          "--user",
-          "guest",
-          "--password",
-          "guest",
-          "--xpath",
-          "system:get-version()",
-        ]
-      interval: 2s
-      timeout: 5s
-      start_period: 8s
-      retries: 3
+    # No HEALTHCHECK override. BetMas#287 baked a small HTTP probe of
+    # /exist/status into the app image and disabled guest XML-RPC login.
+    # Compose can only replace a HEALTHCHECK wholesale, so keeping the old
+    # guest client here puts that rejected probe back and the container
+    # stays unhealthy after the server is up.
 
   # in-memory SPARQL store for the RDF/SPARQL endpoints (local/sparqlRest.xqm).
   # Not persisted - fine for testing, not for real data.
