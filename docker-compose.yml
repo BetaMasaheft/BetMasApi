@@ -23,6 +23,9 @@ services:
     # place, so the `test` below is a copy of the base image's own probe
     # command - if BETMAS_APP_IMAGE ever changes how it checks health
     # (different auth, different xpath call), this needs updating to match.
+    # The probe is a JVM client. On a cold CI runner that client needs
+    # longer than a few seconds, and the server itself can take about half
+    # a minute before it is listening.
     healthcheck:
       test:
         [
@@ -38,10 +41,10 @@ services:
           "--xpath",
           "system:get-version()",
         ]
-      interval: 2s
-      timeout: 5s
-      start_period: 8s
-      retries: 3
+      interval: 5s
+      timeout: 30s
+      start_period: 60s
+      retries: 5
 
   # in-memory SPARQL store for the RDF/SPARQL endpoints (local/sparqlRest.xqm).
   # Not persisted - fine for testing, not for real data.

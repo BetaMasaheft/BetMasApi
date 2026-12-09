@@ -10,7 +10,6 @@ runs:
           echo "Still waiting..."
           sleep 2
         done
-        # Fixed sleep, not a wait-for-healthy loop: both docker-compose.yml's
-        # healthcheck and smoke.yml's bare `docker run --health-*` flags
-        # settle within start_period+interval+timeout=15s.
+        # Fixed sleep, not a wait-for-healthy loop. The bats health test
+        # polls for the status itself; this only waits out the boot.
         sleep 15
