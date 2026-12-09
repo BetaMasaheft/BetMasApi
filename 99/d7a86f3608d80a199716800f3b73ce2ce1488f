@@ -1,0 +1,29 @@
+local/quoted.xqm
+  s_910351f9347ce6::t_f9d84ea6d42c52 1-14,18
+  s_910351f9347ce6::t_d1121fb7944f9f 15-17
+local/apilistsXML.xqm
+  s_910351f9347ce6::t_50dcc6bdc440eb 18
+  s_910351f9347ce6::t_b325ef1bf31275 35
+local/sharedKeywords.xqm
+  s_910351f9347ce6::t_431b9bd9220e24 19
+  s_910351f9347ce6::t_2cd88c7c078b7b 100
+local/apilists.xqm
+  s_910351f9347ce6::t_9212f999c9c6e8 21
+  s_910351f9347ce6::t_15b2c9d4cd070e 43,47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "99d7a86f3608d80a199716800f3b73ce2ce1488f",
+  "prompts": {},
+  "sessions": {
+    "s_910351f9347ce6": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "be07c638-4ed2-4b82-92c3-49e0fc8c6467",
+        "model": "grok-4.7"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
